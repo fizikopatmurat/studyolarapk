@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Ders Videosu Stüdyosu</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+  :root{--bg:#131615;--card:#1d2120;--ln:#313837;--fg:#f1f2ec;--mut:#9fa7a3;--ac:#e8d9a0;--ok:#7fd1a0;--cy:#47b8c9}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;margin:0;background:radial-gradient(circle at 20% 15%,#163a42 0%,var(--bg) 55%),var(--bg);color:var(--fg);font:15px system-ui,-apple-system,"Segoe UI",sans-serif;overflow:auto}
+  .wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 18px;gap:26px}
+  .head{text-align:center;max-width:620px}
+  .badge{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(127,209,160,.14);border:1px solid rgba(127,209,160,.35);color:var(--ok);font-size:12px;font-weight:600;margin-bottom:10px}
+  h1{margin:0 0 8px;font-size:clamp(24px,4vw,34px);letter-spacing:-.02em}
+  .sub{margin:0;color:var(--mut);font-size:14px;line-height:1.5}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;width:min(700px,100%)}
+  .card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:24px 22px;border-radius:20px;background:var(--card);border:1.5px solid var(--ln);color:var(--fg);text-decoration:none;cursor:pointer;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;box-shadow:0 16px 36px rgba(0,0,0,.38)}
+  .card:hover,.card:active{transform:translateY(-2px);border-color:var(--ac);box-shadow:0 20px 44px rgba(0,0,0,.5)}
+  .ico{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(232,217,160,.12);border:1px solid rgba(232,217,160,.28);color:var(--ac)}
+  .card.shorts .ico{background:rgba(71,184,201,.14);border-color:rgba(71,184,201,.34);color:var(--cy)}
+  .title{font-size:19px;font-weight:700}
+  .desc{font-size:13px;color:var(--mut);line-height:1.45}
+  .ratio{margin-top:auto;padding-top:6px;font-size:12px;font-weight:600;color:var(--ac)}
+  .card.shorts .ratio{color:var(--cy)}
+  .foot{font-size:12px;color:var(--mut);text-align:center;max-width:520px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="badge">Çevrimdışı Tablet Stüdyosu</div>
+    <h1>Ders Videosu Stüdyosu</h1>
+    <p class="sub">Çekmek istediğiniz video formatını seçin. Kamera, mikrofon ve çizim tahtası internet olmadan da hazırdır.</p>
+  </div>
+
+  <div class="cards">
+    <a class="card" href="./uzun.html">
+      <div class="ico">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="5" width="20" height="14" rx="2.5"/>
+          <rect x="4.5" y="12.5" width="4.5" height="4" rx=".8"/>
+          <line x1="11.5" y1="8.5" x2="19" y2="8.5"/>
+          <line x1="11.5" y1="12" x2="19" y2="12"/>
+        </svg>
+      </div>
+      <div class="title">Uzun Video Stüdyosu</div>
+      <div class="desc">Sol bilgi sütunu, alt kamera penceresi ve geniş yatay yazı tahtası ile detaylı konu anlatımları.</div>
+      <div class="ratio">16:9 Yatay · 1080p / 720p →</div>
+    </a>
+
+    <a class="card shorts" href="./shorts.html">
+      <div class="ico">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="2" width="12" height="20" rx="2.5"/>
+          <rect x="8.5" y="6.5" width="7" height="8" rx="1"/>
+          <rect x="9.5" y="16" width="5" height="3.5" rx=".8"/>
+        </svg>
+      </div>
+      <div class="title">Shorts Stüdyosu</div>
+      <div class="desc">Dikey ekran, üst başlık alanı, orta tahta ve altta kamera ile hızlı soru çözümleri.</div>
+      <div class="ratio">9:16 Dikey · 1080×1920 →</div>
+    </a>
+  </div>
+
+  <div class="foot">Kaydettiğiniz videolar doğrudan tabletinizin <b>İndirilenler (Downloads)</b> klasörüne kaydedilir.</div>
+</div>
+</body>
+</html>
