@@ -1,0 +1,47 @@
+name: Ders Stüdyosu APK Derle
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    name: Android APK Oluştur
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depo dosyalarını indir
+        uses: actions/checkout@v4
+
+      - name: Java 17 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Gradle 8.10.2 kur
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      - name: Android SDK lisanslarını doğrula
+        run: |
+          if [ -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+          fi
+
+      - name: APK derle
+        run: gradle assembleDebug --no-daemon
+
+      - name: APK dosyasını hazırla
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/Ders-Studyosu.apk
+
+      - name: APK çıktısını yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ders-Studyosu-APK
+          path: dist/Ders-Studyosu.apk
+          retention-days: 90
+          if-no-files-found: error
